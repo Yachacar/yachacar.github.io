@@ -1,14 +1,30 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>야촤차</title><style>
-:root{--bg:#f6f7f5;--fg:#1d2421;--muted:#5d6763;--line:#d9ddd8;--accent:#1f7a55}
-@media (prefers-color-scheme:dark){:root{--bg:#141917;--fg:#e4e9e6;--muted:#9aa5a0;--line:#2f3834;--accent:#4cc28d}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif}
-main{max-width:760px;margin:0 auto;padding:32px 18px 64px}
-h1{font-size:1.6rem;line-height:1.3} h2{font-size:1.2rem;margin-top:2em} a{color:var(--accent)}
-table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
-th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top} th{color:var(--muted)}
-blockquote{margin:0;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted)}
-footer{margin-top:48px;color:var(--muted);font-size:.85rem}
-</style></head><body><main>
-<h1>야촤차</h1><p>서울의 골목과 랜드마크를 달리는 미니카 레이싱 게임이에요.</p><ul><li><a href="privacy.html">개인정보처리방침</a></li></ul><p>문의: marcsmah@gmail.com</p>
-<footer>야촤차 · YachaCar</footer></main></body></html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>야촤차: RC 미니카 레이싱</title><meta name="description" content="작지만 큰 재미! RC Mini Race! 야촤차"><meta property="og:title" content="야촤차: RC 미니카 레이싱"><meta property="og:image" content="https://yachacar.github.io/img/hero.jpg"><link rel="icon" href="img/icon.png"><style>
+*{box-sizing:border-box} html{overflow-x:hidden}
+body{margin:0;min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(ellipse at 50% 0%,#3a2160 0%,#17122b 55%,#0b0914 100%);color:#f4f1fa;
+  font:16px/1.6 system-ui,-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif}
+header{text-align:center;padding:clamp(36px,7vw,80px) 20px clamp(24px,4vw,44px)}
+header img{width:min(520px,78vw);height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+header p{margin:.5em 0 0;font-size:clamp(1.05rem,2.4vw,1.5rem);font-weight:700;letter-spacing:.02em}
+/* the film strip: black base, sprocket holes above and below, frames in a row (swipe on phones) */
+.film{background:#0a0a0c;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04);transform:rotate(-1.2deg);margin:12px -2vw}
+.holes{height:34px;background-image:linear-gradient(90deg,#e6e0d2 0 16px,transparent 16px);
+  background-size:34px 14px;background-repeat:repeat-x;background-position:9px center;opacity:.92}
+.frames{display:flex;gap:14px;padding:0 14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.frames::-webkit-scrollbar{display:none}
+.frames figure{margin:0;flex:1 0 0;min-width:0;aspect-ratio:16/10;overflow:hidden;border-radius:3px;scroll-snap-align:center;
+  background:#000;outline:1px solid rgba(255,255,255,.06)}
+.frames img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.frames figure:hover img{transform:scale(1.05)}
+nav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:clamp(40px,7vw,72px) 20px 20px}
+nav a{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;text-decoration:none;color:#f4f1fa;
+  font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);transition:background .2s}
+nav a:hover{background:rgba(255,255,255,.16)}
+nav a.play{background:#f2a03d;border-color:#f2a03d;color:#1a1024}
+nav a.play:hover{background:#ffb75c}
+footer{text-align:center;color:#8f86a6;font-size:.85rem;padding:18px 20px 40px}
+@media (max-width:760px){.film{transform:none;margin:12px 0}.frames figure{flex:0 0 82vw}}
+</style></head><body>
+<header><img src="img/logo.png" alt="YACHACAR 야촤차"><p>작지만 큰 재미! RC Mini Race!</p></header><section class="film"><div class="holes"></div><div class="frames"><figure><img src="img/hero.jpg" alt="모래 언덕을 뛰어오르는 RC 버기"></figure><figure><img src="img/palace.jpg" alt="경복궁 앞을 달리는 포뮬러"></figure><figure><img src="img/hongdae.jpg" alt="홍대 골목 레이스"></figure><figure><img src="img/tokyo.jpg" alt="도쿄의 밤 레이스"></figure></div><div class="holes"></div></section><nav><a class="play" href="https://play.google.com/store/apps/details?id=com.yachacar.game">▶ Google Play에서 받기</a><a href="privacy.html">개인정보처리방침</a><a href="mailto:marcsmah@gmail.com">문의하기</a></nav><footer>© 2026 Marc · 야촤차 YachaCar</footer>
+</body></html>
