@@ -9,8 +9,28 @@ table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflo
 th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top} th{color:var(--muted)}
 blockquote{margin:0;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted)}
 footer{margin-top:48px;color:var(--muted);font-size:.85rem}
-</style></head><body><main>
-<p><a href="./">← 야촤차 홈</a></p>
+
+.langbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.langbar .home{margin-right:auto}
+.langbar button{font:inherit;font-size:.9rem;padding:4px 12px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--fg);cursor:pointer}
+.langbar button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.note{color:var(--muted);font-size:.85rem;margin:0 0 4px}
+.js section.lang{display:none} .js section.lang.on{display:block}
+.js .home a{display:none} .js .home a.on{display:inline}
+section.lang+section.lang{border-top:1px solid var(--line);margin-top:48px}
+</style><script>(function(){var d=document,L=["ko","en","ja","zh-TW"];d.documentElement.className="js";
+function pick(){var h=location.hash.slice(1);if(L.indexOf(h)>=0)return h;
+var n=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();
+if(n.indexOf("ko")==0)return"ko";if(n.indexOf("ja")==0)return"ja";if(n.indexOf("zh")==0)return"zh-TW";return"en"}
+function show(l){d.documentElement.lang=l;d.querySelectorAll("[data-l]").forEach(function(e){
+var on=e.getAttribute("data-l")==l;e.classList.toggle("on",on);if(on&&e.dataset.title)d.title=e.dataset.title});
+d.querySelectorAll("[data-for]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-for")==l)})}
+d.addEventListener("DOMContentLoaded",function(){show(pick());
+d.querySelectorAll("[data-for]").forEach(function(b){b.onclick=function(){var l=b.getAttribute("data-for");
+history.replaceState(null,"","#"+l);show(l)}})});addEventListener("hashchange",function(){show(pick())})})();</script></head><body><main>
+<nav class="langbar"><span class="home"><a href="./" data-l="ko">← 야촤차 홈</a><a href="./" data-l="en">← YachaCar home</a><a href="./" data-l="ja">← ヤチャチャ ホーム</a><a href="./" data-l="zh-TW">← YachaCar 首頁</a></span><button type="button" data-for="ko" lang="ko" aria-pressed="false">한국어</button><button type="button" data-for="en" lang="en" aria-pressed="false">English</button><button type="button" data-for="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-for="zh-TW" lang="zh-TW" aria-pressed="false">繁體中文</button></nav>
+<section class="lang" lang="ko" data-l="ko" data-title="야촤차 개인정보처리방침"><p class="note">이 페이지는 한국어, English, 日本語, 繁體中文으로 제공됩니다. 언어별 내용이 서로 다르면 한국어 판이 우선합니다.</p>
 <h1>야촤차 개인정보처리방침</h1>
 <p>Oishiiverse(이하 "운영자")는 모바일 게임 「야촤차」(이하 "게임")를 이용하는 분의 개인정보를 소중히 다루며, 「개인정보 보호법」 등 관련 법령을 지킵니다.</p>
 <h2>1. 수집하는 정보</h2>
@@ -27,7 +47,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem}
 <table><thead><tr><th>받는 자</th><th>이전 국가</th><th>이전 항목</th><th>이전 일시·방법</th><th>이용 목적·보관 기간</th></tr></thead><tbody><tr><td>Google LLC (앱 이용 통계)</td><td>미국 등 Google 데이터센터 소재 국가</td><td>1항의 익명 플레이 통계</td><td>게임 이용 중 네트워크로 수시 전송</td><td>플레이 통계 분석, 14개월</td></tr><tr><td>Google LLC (Google AdMob 광고)</td><td>미국 등 Google 데이터센터 소재 국가</td><td>1항의 광고 항목</td><td>광고를 불러오고 보여 줄 때 네트워크로 전송</td><td>광고 제공·측정·부정 방지, Google 보관 기준</td></tr><tr><td>Epic Games, Inc. (같이타기 방 연결)</td><td>미국 등 Epic 데이터센터 소재 국가</td><td>1항의 같이타기 항목</td><td>같이타기 화면에 들어가 있는 동안 네트워크로 전송</td><td>방 목록·연결, Epic 보관 기준</td></tr></tbody></table>
 <p>국외 이전을 원하지 않으면 게임의 <b>설정 → "익명 플레이 통계 보내기"를 끔</b>으로 바꾸면 됩니다. 꺼도 게임 이용에는 제한이 없습니다. 같이타기를 쓰지 않으면 Epic으로는 아무것도 전송되지 않습니다.</p>
 <h2>5. 이용자의 권리</h2>
-<ul><li>설정에서 익명 플레이 통계 전송을 언제든 끄고 켤 수 있습니다.</li><li>맞춤 광고를 원하지 않으면 휴대폰의 <b>설정 → Google → 광고</b>에서 광고 ID를 삭제하거나 재설정할 수 있습니다. 유럽 경제 지역 등 동의가 필요한 지역에서는 처음 실행할 때 동의 화면이 나오고, 게임 설정의 "광고 개인정보 설정"에서 언제든 바꿀 수 있습니다.</li><li>게임을 삭제하면 기기 안 데이터가 모두 지워집니다.</li><li>같이타기의 Epic 익명 식별값 삭제를 원하면 아래 문의처로 연락해 주세요. 운영자가 Epic에 삭제를 요청합니다.</li><li>전송된 통계의 삭제나 처리 정지를 원하면 아래 문의처로 연락해 주세요. 지체 없이 처리하겠습니다.</li></ul>
+<ul><li>설정에서 익명 플레이 통계 전송을 언제든 끄고 켤 수 있습니다.</li><li>맞춤 광고를 원하지 않으면 휴대폰의 <b>설정 → Google → 광고</b>에서 광고 ID를 삭제하거나 재설정할 수 있습니다.</li><li>유럽 경제 지역(EEA)과 영국에서는 처음 실행할 때 광고 동의 화면이 나옵니다. 미국의 일부 주에서는 맞춤 광고를 위한 정보 공유를 거부할 수 있는 선택지가 제공됩니다(이런 주의 법률은 맞춤 광고를 위한 공유를 "판매" 또는 "공유"로 볼 수 있습니다). 고른 내용은 게임의 <b>설정 → "광고 개인정보 설정"</b>에서 언제든 다시 열어 바꿀 수 있습니다. 이 버튼은 동의나 거부 선택이 필요한 지역에서만 보입니다.</li><li>유럽 경제 지역과 영국의 이용자는 자신의 정보에 대한 열람, 정정, 삭제, 처리 제한, 처리 반대를 요청할 수 있고, 거주 국가의 개인정보 감독기관에 불만을 제기할 수 있습니다.</li><li>게임을 삭제하면 기기 안 데이터가 모두 지워집니다.</li><li>같이타기의 Epic 익명 식별값 삭제를 원하면 아래 문의처로 연락해 주세요. 운영자가 Epic에 삭제를 요청합니다.</li><li>전송된 통계의 삭제나 처리 정지를 원하면 아래 문의처로 연락해 주세요. 지체 없이 처리하겠습니다.</li></ul>
 <h2>6. 만 14세 미만 아동</h2>
 <p>게임은 개인을 알아볼 수 있는 정보를 받지 않으므로, 만 14세 미만 아동에게도 같은 기준을 적용합니다. 광고는 성인용 광고가 나오지 않도록 등급을 "T"(청소년 이용 가능) 이하로 제한합니다. 같이타기에서는 같은 방 참가자끼리 닉네임이 보이지만, 채팅이나 메시지 기능은 없습니다.</p>
 <h2>7. 안전성 확보 조치</h2>
@@ -36,5 +56,90 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem}
 <ul><li>책임자: Oishiiverse</li><li>이메일: marcsmah@gmail.com</li></ul>
 <h2>9. 방침의 변경</h2>
 <p>이 방침을 바꾸면 시행 전에 게임 안 공지와 이 페이지로 알립니다.</p>
-<ul><li>시행일: 2026-12-13</li><li>변경 내역: 2026-12-12 공지, 2026-12-13 시행 — 같이타기가 같은 와이파이 방에서 인터넷 방으로 바뀌어 1·2·3·4·5·6·7항에 해당 내용을 넣었습니다. 이전 판 시행일: 2026-11-28</li></ul>
-<footer>야촤차 · YachaCar</footer></main></body></html>
+<ul><li>시행일: 2026-12-13</li><li>변경 내역: 2026-12-12 공지, 2026-12-13 시행 — 같이타기가 같은 와이파이 방에서 인터넷 방으로 바뀌어 1·2·3·4·5·6·7항에 해당 내용을 넣었습니다. 이전 판 시행일: 2026-11-28</li><li>2026-12-16: 영어·일본어·중국어(번체) 번역을 추가하고, 5항에 지역별 광고 동의·거부 선택과 이용자 권리를 구체적으로 적었습니다. 수집 항목과 이용 목적은 바뀌지 않았습니다. 여러 언어의 내용이 서로 다르면 한국어 판이 우선합니다.</li></ul>
+</section>
+<section class="lang" lang="en" data-l="en" data-title="YachaCar Privacy Policy"><p class="note">This page is available in Korean, English, Japanese and Traditional Chinese. If the versions differ, the Korean version prevails.</p>
+<h1>YachaCar Privacy Policy</h1>
+<p>Oishiiverse (the "Operator") values the personal information of everyone who plays the mobile game "YachaCar" (the "Game") and complies with applicable laws, including the Personal Information Protection Act of the Republic of Korea.</p>
+<h2>1. Information we collect</h2>
+<p>The Game <b>does not collect information that identifies you</b>, such as your name, e-mail address, phone number, contacts or precise location. There is no sign-up.</p>
+<table><thead><tr><th>Category</th><th>Items</th><th>How it is collected</th></tr></thead><tbody><tr><td>Anonymous play statistics</td><td>A random identifier created for each app install, device model, OS version, screen size, country and language settings, in-game events (race start / finish / quit, course, times, rewind, item use, coin changes, screen changes, crashes, performance)</td><td>Sent automatically while you play (Google's app analytics service)</td></tr><tr><td>Data stored on your device</td><td>Garage, records, settings, progress</td><td>Stored only on your device; never sent to the Operator</td></tr><tr><td>Ads (Google AdMob)</td><td>Advertising ID (Android advertising identifier), IP address, device and app information, ad interactions (ads viewed and tapped), diagnostics</td><td>Sent automatically to Google when ads are loaded and shown</td></tr><tr><td>Together (online rooms)</td><td>Player name (nickname), chosen car and paint, car performance values, driving state (position, speed, rank, item use, finish time), room information (track, laps, game version), an anonymous identifier Epic creates for each device, the IP address needed to connect</td><td>Sent through Epic Games only while you are on the Together screens. Room information goes through Epic; driving state goes directly to the other players' devices in the same room or through Epic. There is no sign-up or login screen (anonymous, device-based connection), and the Operator stores none of it</td></tr></tbody></table>
+<p>The Operator never receives or stores your Advertising ID. Google, which shows the ads, uses it to serve ads, measure ad performance and prevent invalid clicks. The anonymous play statistics do not use the Advertising ID.</p>
+<h2>2. How we use it</h2>
+<ul><li>Improving the Game: finding where players struggle or stop, race length, difficulty, errors and crashes.</li><li>Together: showing your name, car and driving to the people in the same online room, and providing the room list and connections.</li><li>Ads: showing rewarded ads that you choose to watch, and interstitial ads between some races. No ads appear during a race.</li></ul>
+<p>The Operator does not sell the collected information to anyone. Ad-related information is processed by Google, as described in section 4.</p>
+<h2>3. How long we keep it</h2>
+<ul><li>Anonymous play statistics: deleted automatically <b>14 months</b> after collection.</li><li>Data stored on your device: deleted when you uninstall the Game.</li><li>Ad-related information: kept according to Google's retention policy (<a href="https://policies.google.com/technologies/ads">https://policies.google.com/technologies/ads</a>).</li><li>Together room information and driving state: gone when the room closes; the Operator keeps no copy. Epic keeps its anonymous identifier and connection logs for as long as it needs them to provide and secure its service (Epic Privacy Policy: <a href="https://legal.epicgames.com/epicgames/privacy-policy">https://legal.epicgames.com/epicgames/privacy-policy</a>).</li></ul>
+<h2>4. Service providers and international transfers</h2>
+<p>Anonymous play statistics, ads and Together are handled by the companies below.</p>
+<table><thead><tr><th>Recipient</th><th>Country</th><th>Items</th><th>When and how</th><th>Purpose and retention</th></tr></thead><tbody><tr><td>Google LLC (app analytics)</td><td>USA and other countries with Google data centers</td><td>Anonymous play statistics in section 1</td><td>Sent over the network from time to time while you play</td><td>Play statistics analysis, 14 months</td></tr><tr><td>Google LLC (Google AdMob ads)</td><td>USA and other countries with Google data centers</td><td>Ad items in section 1</td><td>Sent over the network when ads are loaded and shown</td><td>Serving and measuring ads, preventing fraud; Google's retention policy</td></tr><tr><td>Epic Games, Inc. (Together room connections)</td><td>USA and other countries with Epic data centers</td><td>Together items in section 1</td><td>Sent over the network while you are on the Together screens</td><td>Room list and connections; Epic's retention policy</td></tr></tbody></table>
+<p>If you do not want your data transferred abroad, turn off <b>Settings → "Send anonymous play statistics"</b> in the Game. You can still play the whole Game. If you do not use Together, nothing is sent to Epic.</p>
+<h2>5. Your rights</h2>
+<ul><li>You can turn the sending of anonymous play statistics off or on in Settings at any time.</li><li>If you do not want personalized ads, you can delete or reset your Advertising ID in your phone's <b>Settings → Google → Ads</b>.</li><li>In the European Economic Area (EEA) and the United Kingdom, an ad consent screen appears when you first start the Game. In some US states, you are offered a choice to opt out of sharing information for personalized ads (the laws of these states may treat sharing for personalized ads as a "sale" or "sharing"). You can reopen and change your choice at any time in the Game's <b>Settings → "Ad privacy settings"</b>. This button appears only in regions where a consent or opt-out choice is required.</li><li>Users in the EEA and the United Kingdom may ask to access, correct, erase or restrict the processing of their information, or object to it, and may complain to the data protection authority of their country.</li><li>Uninstalling the Game deletes all data on your device.</li><li>To have Epic's anonymous identifier for Together deleted, contact us at the address below; the Operator will ask Epic to delete it.</li><li>To have statistics that were already sent deleted, or their processing stopped, contact us at the address below. We will handle it without delay.</li></ul>
+<h2>6. Children</h2>
+<p>The Game does not receive information that identifies you, so the same standard applies to children, including children under 14. Ads are limited to the "T" (Teen) rating or lower so that no adult ads appear. In Together, players in the same room can see each other's nicknames, but there is no chat or messaging.</p>
+<h2>7. Security</h2>
+<p>Data is sent only over encrypted connections, and the statistics can be viewed only through the Operator's account.</p>
+<h2>8. Privacy officer and contact</h2>
+<ul><li>Officer: Oishiiverse</li><li>E-mail: marcsmah@gmail.com</li></ul>
+<h2>9. Changes to this policy</h2>
+<p>If this policy changes, we will announce it in the Game and on this page before the change takes effect.</p>
+<ul><li>Effective date: 2026-12-13</li><li>History: announced 2026-12-12, effective 2026-12-13. Together changed from same-Wi-Fi rooms to online rooms, and sections 1 to 7 were updated for it. Previous version effective: 2026-11-28</li><li>2026-12-16: English, Japanese and Traditional Chinese translations added; section 5 now describes the regional ad consent and opt-out choices and your rights in more detail. The data collected and its purposes did not change. If the language versions differ, the Korean version prevails.</li></ul>
+</section>
+<section class="lang" lang="ja" data-l="ja" data-title="ヤチャチャ プライバシーポリシー"><p class="note">このページは韓国語・英語・日本語・繁体字中国語で提供しています。各言語版の内容が異なる場合は、韓国語版が優先します。</p>
+<h1>ヤチャチャ プライバシーポリシー</h1>
+<p>Oishiiverse(以下「運営者」)は、モバイルゲーム「ヤチャチャ」(以下「本ゲーム」)を利用する方の個人情報を大切に扱い、大韓民国の個人情報保護法をはじめとする関係法令を遵守します。</p>
+<h2>1. 収集する情報</h2>
+<p>本ゲームは、氏名、メールアドレス、電話番号、連絡先、正確な位置情報など、<b>個人を特定できる情報を収集しません。</b> 会員登録もありません。</p>
+<table><thead><tr><th>区分</th><th>項目</th><th>収集方法</th></tr></thead><tbody><tr><td>匿名のプレイ統計</td><td>アプリのインストールごとに作られるランダムな識別子、端末モデル、OSバージョン、画面サイズ、国・言語設定、ゲーム内イベント(レースの開始・完走・中断、コース、記録、巻き戻し、アイテム使用、ゲーム内コインの増減、画面の移動、異常終了の有無、パフォーマンス)</td><td>プレイ中に自動送信(Googleのアプリ利用統計サービス)</td></tr><tr><td>端末内の保存データ</td><td>ガレージ、記録、設定、進行状況</td><td>利用者の端末内にのみ保存し、運営者には送信しません</td></tr><tr><td>広告(Google AdMob)</td><td>広告ID(Android広告識別子)、IPアドレス、端末・アプリ情報、広告とのやり取り(表示・タップした広告)、診断情報</td><td>広告を読み込み・表示するときにGoogleへ自動送信</td></tr><tr><td>みんなで走る(オンラインルーム)</td><td>プレイヤー名(ニックネーム)、選んだ車・塗装、車の性能値、走行状態(位置・速度・順位・アイテム使用・完走記録)、ルーム情報(トラック・周回数・ゲームバージョン)、Epicが端末ごとに作る匿名の識別子、接続に必要なIPアドレス</td><td>「みんなで走る」の画面にいる間だけEpic Gamesを通じて送信。ルーム情報はEpicを経由し、走行状態は同じルームの参加者の端末へ直接またはEpicを経由して送信。会員登録・ログイン画面はなく(端末ベースの匿名接続)、運営者は保存しません</td></tr></tbody></table>
+<p>運営者が広告IDを直接受け取ったり保存したりすることはありません。広告IDは、広告を表示するGoogleが広告の配信、広告効果の測定、不正クリックの防止に使用します。匿名のプレイ統計は広告IDを使用しません。</p>
+<h2>2. 利用目的</h2>
+<ul><li>ゲームの改善:プレイヤーがつまずいたりやめたりする場所、レースの長さ、難易度、エラーや異常終了を把握します。</li><li>みんなで走る:同じオンラインルームに入った人に、自分の名前・車・走行の様子を表示し、ルーム一覧と接続を提供します。</li><li>広告:利用者が選んで見るリワード広告と、何回かのレースの合間に表示されるインタースティシャル広告を表示します。レース中に広告は表示されません。</li></ul>
+<p>運営者は収集した情報を第三者に販売しません。広告に関する情報は、下記4項のGoogleが処理します。</p>
+<h2>3. 保存期間</h2>
+<ul><li>匿名のプレイ統計:収集から<b>14か月</b>が過ぎると自動的に削除されます。</li><li>端末内の保存データ:本ゲームを削除すると一緒に消去されます。</li><li>広告に関する情報:Googleの保存基準に従います(<a href="https://policies.google.com/technologies/ads">https://policies.google.com/technologies/ads</a>)。</li><li>「みんなで走る」のルーム情報と走行状態:ルームが閉じると消え、運営者は保存しません。Epicの匿名の識別子と接続記録は、Epicがサービスの提供・セキュリティに必要な期間保存します(Epicのプライバシーポリシー:<a href="https://legal.epicgames.com/epicgames/privacy-policy">https://legal.epicgames.com/epicgames/privacy-policy</a>)。</li></ul>
+<h2>4. 委託先および国外移転</h2>
+<p>匿名のプレイ統計、広告、「みんなで走る」は、以下の事業者が処理します。</p>
+<table><thead><tr><th>受領者</th><th>移転先の国</th><th>移転する項目</th><th>移転の時期・方法</th><th>利用目的・保存期間</th></tr></thead><tbody><tr><td>Google LLC(アプリ利用統計)</td><td>米国などGoogleのデータセンター所在国</td><td>1項の匿名のプレイ統計</td><td>プレイ中にネットワークで随時送信</td><td>プレイ統計の分析、14か月</td></tr><tr><td>Google LLC(Google AdMob広告)</td><td>米国などGoogleのデータセンター所在国</td><td>1項の広告の項目</td><td>広告を読み込み・表示するときにネットワークで送信</td><td>広告の配信・測定・不正防止、Googleの保存基準</td></tr><tr><td>Epic Games, Inc.(みんなで走るのルーム接続)</td><td>米国などEpicのデータセンター所在国</td><td>1項の「みんなで走る」の項目</td><td>「みんなで走る」の画面にいる間ネットワークで送信</td><td>ルーム一覧・接続、Epicの保存基準</td></tr></tbody></table>
+<p>国外移転を望まない場合は、本ゲームの<b>設定 →「匿名のプレイ統計を送信」をオフ</b>にしてください。オフにしてもゲームの利用に制限はありません。「みんなで走る」を使わなければ、Epicには何も送信されません。</p>
+<h2>5. 利用者の権利</h2>
+<ul><li>設定で、匿名のプレイ統計の送信をいつでもオン・オフできます。</li><li>パーソナライズ広告を望まない場合は、スマートフォンの<b>設定 → Google → 広告</b>で広告IDを削除またはリセットできます。</li><li>欧州経済領域(EEA)と英国では、初回起動時に広告の同意画面が表示されます。米国の一部の州では、パーソナライズ広告のための情報共有を拒否する選択肢が提供されます(これらの州の法律では、パーソナライズ広告のための共有が「販売」または「共有」とみなされる場合があります)。選んだ内容は、本ゲームの<b>設定 →「広告のプライバシー設定」</b>でいつでも開き直して変更できます。このボタンは、同意または拒否の選択が必要な地域でのみ表示されます。</li><li>欧州経済領域と英国の利用者は、自分の情報の開示、訂正、削除、処理の制限、処理への異議を求めることができ、居住国の個人情報保護監督機関に苦情を申し立てることができます。</li><li>本ゲームを削除すると、端末内のデータはすべて消去されます。</li><li>「みんなで走る」のEpicの匿名の識別子の削除を希望する場合は、下記の連絡先までご連絡ください。運営者がEpicに削除を依頼します。</li><li>送信済みの統計の削除や処理の停止を希望する場合は、下記の連絡先までご連絡ください。速やかに対応します。</li></ul>
+<h2>6. 子どもについて</h2>
+<p>本ゲームは個人を特定できる情報を受け取らないため、14歳未満の子どもにも同じ基準を適用します。成人向け広告が表示されないよう、広告は「T」(ティーン)以下のレーティングに制限しています。「みんなで走る」では同じルームの参加者同士でニックネームが見えますが、チャットやメッセージ機能はありません。</p>
+<h2>7. 安全管理措置</h2>
+<p>送信は暗号化された接続でのみ行われ、統計は運営者のアカウントでのみ閲覧できます。</p>
+<h2>8. 個人情報保護責任者および連絡先</h2>
+<ul><li>責任者:Oishiiverse</li><li>メール:marcsmah@gmail.com</li></ul>
+<h2>9. ポリシーの変更</h2>
+<p>本ポリシーを変更する場合は、施行前にゲーム内のお知らせとこのページでお知らせします。</p>
+<ul><li>施行日:2026-12-13</li><li>変更履歴:2026-12-12告知、2026-12-13施行。「みんなで走る」が同じWi-Fiのルームからオンラインルームに変わったため、1〜7項に該当内容を追加しました。前版の施行日:2026-11-28</li><li>2026-12-16:英語・日本語・繁体字中国語の翻訳を追加し、5項に地域ごとの広告の同意・拒否の選択と利用者の権利を具体的に記載しました。収集する項目と利用目的に変更はありません。各言語版の内容が異なる場合は、韓国語版が優先します。</li></ul>
+</section>
+<section class="lang" lang="zh-TW" data-l="zh-TW" data-title="YachaCar 隱私權政策"><p class="note">本頁面提供韓文、英文、日文與繁體中文版本。各語言版本內容如有不同,以韓文版為準。</p>
+<h1>YachaCar 隱私權政策</h1>
+<p>Oishiiverse(以下稱「營運者」)重視行動遊戲「YachaCar」(以下稱「本遊戲」)使用者的個人資料,並遵守大韓民國《個人資料保護法》等相關法令。</p>
+<h2>1. 蒐集的資料</h2>
+<p>本遊戲<b>不會蒐集可識別個人身分的資料</b>,例如姓名、電子郵件、電話號碼、通訊錄或精確位置。本遊戲也沒有會員註冊。</p>
+<table><thead><tr><th>類別</th><th>項目</th><th>蒐集方式</th></tr></thead><tbody><tr><td>匿名遊玩統計</td><td>每次安裝 App 時隨機產生的識別碼、裝置型號、作業系統版本、螢幕尺寸、國家與語言設定、遊戲內事件(比賽開始・完賽・中斷、賽道、紀錄、倒轉、道具使用、遊戲金幣變化、畫面切換、是否異常結束、效能)</td><td>遊玩時自動傳送(Google 的 App 使用統計服務)</td></tr><tr><td>裝置內儲存的資料</td><td>車庫、紀錄、設定、進度</td><td>只儲存在使用者的裝置內,不會傳送給營運者</td></tr><tr><td>廣告(Google AdMob)</td><td>廣告 ID(Android 廣告識別碼)、IP 位址、裝置與 App 資訊、與廣告的互動(看過、點過的廣告)、診斷資訊</td><td>載入及顯示廣告時自動傳送給 Google</td></tr><tr><td>一起跑(線上房間)</td><td>玩家名稱(暱稱)、選擇的車與塗裝、車輛性能數值、行駛狀態(位置・速度・名次・道具使用・完賽紀錄)、房間資訊(賽道・圈數・遊戲版本)、Epic 為每台裝置產生的匿名識別碼、連線所需的 IP 位址</td><td>只在進入「一起跑」畫面時透過 Epic Games 傳送。房間資訊經由 Epic;行駛狀態直接或經由 Epic 傳送到同一房間參加者的裝置。沒有會員註冊或登入畫面(以裝置為基礎的匿名連線),營運者不會儲存</td></tr></tbody></table>
+<p>營運者不會直接接收或儲存廣告 ID。廣告 ID 由顯示廣告的 Google 用於提供廣告、衡量廣告成效及防止無效點擊。匿名遊玩統計不使用廣告 ID。</p>
+<h2>2. 使用目的</h2>
+<ul><li>改善遊戲:了解玩家在哪裡卡關或放棄、比賽長度、難度、錯誤與異常結束。</li><li>一起跑:向進入同一線上房間的人顯示你的名稱、車輛與行駛畫面,並提供房間列表與連線。</li><li>廣告:顯示使用者自行選擇觀看的獎勵廣告,以及在幾場比賽之間出現的插頁式廣告。比賽進行中不會出現廣告。</li></ul>
+<p>營運者不會將蒐集的資料出售給任何人。與廣告相關的資料由下方第 4 條所列的 Google 處理。</p>
+<h2>3. 保存期間</h2>
+<ul><li>匿名遊玩統計:蒐集後滿 <b>14 個月</b>自動刪除。</li><li>裝置內儲存的資料:刪除本遊戲時一併清除。</li><li>與廣告相關的資料:依 Google 的保存標準(<a href="https://policies.google.com/technologies/ads">https://policies.google.com/technologies/ads</a>)。</li><li>「一起跑」的房間資訊與行駛狀態:房間關閉後即消失,營運者不另行保存。Epic 的匿名識別碼與連線紀錄,由 Epic 在提供服務及維護安全所需的期間內保存(Epic 隱私權政策:<a href="https://legal.epicgames.com/epicgames/privacy-policy">https://legal.epicgames.com/epicgames/privacy-policy</a>)。</li></ul>
+<h2>4. 委託處理與跨境傳輸</h2>
+<p>匿名遊玩統計、廣告與「一起跑」由下列業者處理。</p>
+<table><thead><tr><th>接收者</th><th>傳輸國家</th><th>傳輸項目</th><th>傳輸時間與方式</th><th>使用目的與保存期間</th></tr></thead><tbody><tr><td>Google LLC(App 使用統計)</td><td>美國等 Google 資料中心所在國家</td><td>第 1 條的匿名遊玩統計</td><td>遊玩期間透過網路隨時傳送</td><td>遊玩統計分析,14 個月</td></tr><tr><td>Google LLC(Google AdMob 廣告)</td><td>美國等 Google 資料中心所在國家</td><td>第 1 條的廣告項目</td><td>載入及顯示廣告時透過網路傳送</td><td>提供與衡量廣告、防止詐欺,依 Google 保存標準</td></tr><tr><td>Epic Games, Inc.(一起跑房間連線)</td><td>美國等 Epic 資料中心所在國家</td><td>第 1 條的「一起跑」項目</td><td>進入「一起跑」畫面期間透過網路傳送</td><td>房間列表與連線,依 Epic 保存標準</td></tr></tbody></table>
+<p>如果不希望資料傳輸到國外,請在遊戲的<b>設定 → 關閉「傳送匿名遊玩統計」</b>。關閉後仍可正常遊玩。不使用「一起跑」時,不會傳送任何資料給 Epic。</p>
+<h2>5. 使用者的權利</h2>
+<ul><li>可隨時在設定中開啟或關閉匿名遊玩統計的傳送。</li><li>若不希望看到個人化廣告,可在手機的<b>設定 → Google → 廣告</b>刪除或重設廣告 ID。</li><li>在歐洲經濟區(EEA)與英國,首次啟動遊戲時會出現廣告同意畫面。在美國部分州,會提供拒絕為個人化廣告分享資料的選項(這些州的法律可能將為個人化廣告所做的分享視為「出售」或「分享」)。你可以隨時在遊戲的<b>設定 →「廣告隱私設定」</b>重新開啟並變更選擇。此按鈕只會在需要同意或拒絕選項的地區顯示。</li><li>歐洲經濟區與英國的使用者可以要求查閱、更正、刪除、限制處理自己的資料或反對處理,並可向居住國家的個人資料保護主管機關提出申訴。</li><li>刪除本遊戲後,裝置內的資料會全部清除。</li><li>如希望刪除「一起跑」使用的 Epic 匿名識別碼,請透過下方聯絡方式與我們聯繫,營運者會向 Epic 提出刪除請求。</li><li>如希望刪除已傳送的統計資料或停止處理,請透過下方聯絡方式與我們聯繫,我們會儘速處理。</li></ul>
+<h2>6. 兒童</h2>
+<p>本遊戲不接收可識別個人身分的資料,因此對未滿 14 歲的兒童也適用相同標準。廣告分級限制在「T」(青少年)以下,不會出現成人廣告。在「一起跑」中,同一房間的參加者可以看到彼此的暱稱,但沒有聊天或訊息功能。</p>
+<h2>7. 安全措施</h2>
+<p>資料只透過加密連線傳送,統計資料只能透過營運者的帳號查看。</p>
+<h2>8. 個人資料保護負責人與聯絡方式</h2>
+<ul><li>負責人:Oishiiverse</li><li>電子郵件:marcsmah@gmail.com</li></ul>
+<h2>9. 政策變更</h2>
+<p>本政策如有變更,會在生效前透過遊戲內公告及本頁面通知。</p>
+<ul><li>生效日期:2026-12-13</li><li>變更紀錄:2026-12-12 公告,2026-12-13 生效。「一起跑」從同一 Wi-Fi 房間改為線上房間,因此在第 1 至 7 條加入相關內容。前一版生效日期:2026-11-28</li><li>2026-12-16:新增英文、日文、繁體中文翻譯,並在第 5 條具體說明各地區的廣告同意與拒絕選項及使用者權利。蒐集項目與使用目的沒有變更。各語言版本內容如有不同,以韓文版為準。</li></ul>
+</section>
+<footer>© 2026 Oishiiverse · 야촤차 YachaCar</footer></main></body></html>
