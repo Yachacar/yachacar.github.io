@@ -1,16 +1,20 @@
 {
- "id": "2026-12-18-welcome",
- "date": "2026-12-18",
- "title": {
-  "ko": "야촤차에 오신 걸 환영해요!",
-  "en": "Welcome to YachaCar!",
-  "ja": "ヤチャチャへようこそ!",
-  "zh_TW": "歡迎來到 YachaCar!"
- },
- "body": {
-  "ko": "야촤차가 정식 출시되었어요.\n\n서울, 동해, 도쿄, 유럽의 9개 맵, 60개 코스를 달리고, 같이타기로 친구와 함께 달려 보세요.\n\n새 소식은 여기 공지사항으로 알려 드릴게요. 의견이나 버그는 marcsmah@gmail.com 으로 보내 주세요. 고맙습니다!",
-  "en": "YachaCar is out now!\n\nRace 60 courses across 9 maps in Seoul, the East Sea, Tokyo and Europe, and race your friends in Together.\n\nWe'll post news here. Send feedback or bug reports to marcsmah@gmail.com. Thank you!",
-  "ja": "ヤチャチャが正式リリースされました。\n\nソウル・東海・東京・ヨーロッパの9つのマップ、60のコースを走り、「みんなで走る」で友だちと一緒に走ってみてください。\n\n新しいお知らせはここでお伝えします。ご意見やバグは marcsmah@gmail.com までお送りください。ありがとうございます!",
-  "zh_TW": "YachaCar 正式上線了!\n\n在首爾、東海、東京、歐洲的 9 張地圖、60 條賽道上奔馳,也可以用「一起跑」和朋友一起比賽。\n\n最新消息會在這裡公告。意見或錯誤回報請寄到 marcsmah@gmail.com。謝謝!"
- }
+ "notices": [
+  {
+   "id": "2026-12-18-welcome",
+   "date": "2026-12-18",
+   "title": {
+    "ko": "야촤차에 오신 걸 환영해요!",
+    "en": "Welcome to YachaCar!",
+    "ja": "ヤチャチャへようこそ!",
+    "zh_TW": "歡迎來到 YachaCar!"
+   },
+   "body": {
+    "ko": "야촤차가 정식 출시되었어요.\n\n서울, 동해, 도쿄, 유럽 등 여러 맵에서 다양한 트랙을 달리고, 같이타기로 친구와 함께 달려 보세요.\n새 소식은 여기 공지사항으로 알려 드릴게요. 의견이나 버그는 플레이 스토어 리뷰로 남겨 주세요. 고맙습니다!",
+    "en": "YachaCar is out now!\n\nRace all kinds of tracks across many maps, from Seoul and the East Sea to Tokyo and Europe, and race your friends in Together.\nWe'll post news here. Please leave feedback or bug reports as a review on the Play Store. Thank you!",
+    "ja": "ヤチャチャが正式リリースされました。\n\nソウル・東海・東京・ヨーロッパなど、いろいろなマップでさまざまなトラックを走り、「みんなで走る」で友だちと一緒に走ってみてください。\n新しいお知らせはここでお伝えします。ご意見やバグはPlayストアのレビューでお寄せください。ありがとうございます!",
+    "zh_TW": "YachaCar 正式上線了!\n\n在首爾、東海、東京、歐洲等多張地圖上奔馳各式各樣的賽道,也可以用「一起跑」和朋友一起比賽。\n最新消息會在這裡公告。意見或錯誤回報請在 Play 商店留下評論。謝謝!"
+   }
+  }
+ ]
 }
