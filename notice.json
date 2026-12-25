@@ -1,6 +1,22 @@
 {
  "notices": [
   {
+   "id": "2026-12-25-privacy",
+   "date": "2026-12-25",
+   "title": {
+    "ko": "개인정보처리방침이 바뀌어요",
+    "en": "Our privacy policy is changing",
+    "ja": "プライバシーポリシーが変わります",
+    "zh_TW": "隱私權政策更新"
+   },
+   "body": {
+    "ko": "다음 업데이트부터 적용돼요.\n\n· 트랙 순위표: Google Play 게임즈에 연결하면 플레이어 이름, 기록, 차 정보가 Google에 저장되고 다른 플레이어에게 보일 수 있어요.\n· 같이타기: 같은 방 사람에게 별명, 차의 엠블럼 글자, 정해진 인사말이 보여요. 방을 만든 사람과 방 번호를 입력해 들어온 사람끼리는 서로 Play 게임즈 이름이 보일 수 있어요.\n\n연결하지 않아도 순위표를 뺀 게임은 그대로 즐길 수 있어요. 자세한 내용은 yachacar.github.io의 개인정보처리방침에 있어요.",
+    "en": "The change applies from the next update.\n\n· Track rankings: if you connect to Google Play Games, your player name, times and car details are stored by Google and may be visible to other players.\n· Together: people in the same room see your nickname, the emblem text on your car and the preset phrases you send. The player who created the room and players who enter its room number may see each other's Play Games names.\n\nWithout connecting you can still play everything except the rankings. For details, see the privacy policy at yachacar.github.io.",
+    "ja": "次のアップデートから適用されます。\n\n・トラックランキング:Google Play ゲームに接続すると、プレイヤー名、記録、車の情報がGoogleに保存され、ほかのプレイヤーに見えることがあります。\n・みんなで走る:同じルームの人に、ニックネーム、車のエンブレムの文字、定型のあいさつが見えます。ルームを作った人と、ルーム番号を入力して入った人同士は、お互いにPlay ゲームの名前が見えることがあります。\n\n接続しなくても、ランキング以外はそのまま遊べます。詳しくはyachacar.github.ioのプライバシーポリシーをご覧ください。",
+    "zh_TW": "自下次更新起適用。\n\n・賽道排行榜:連結 Google Play 遊戲後,玩家名稱、紀錄與車輛資訊會儲存於 Google,並可能顯示給其他玩家。\n・一起跑:同一房間的人會看到你的暱稱、車上的徽章文字,以及你傳送的固定問候語。建立房間的人與輸入房間號碼加入的人,可能會看到彼此的 Play 遊戲名稱。\n\n不連結也能照常遊玩排行榜以外的內容。詳情請見 yachacar.github.io 的隱私權政策。"
+   }
+  },
+  {
    "id": "2026-12-18-welcome",
    "date": "2026-12-18",
    "title": {
