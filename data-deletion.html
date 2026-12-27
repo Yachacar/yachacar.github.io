@@ -19,7 +19,20 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem}
 .js section.lang{display:none} .js section.lang.on{display:block}
 .js .home a{display:none} .js .home a.on{display:inline}
 section.lang+section.lang{border-top:1px solid var(--line);margin-top:48px}
-</style><script>(function(){var d=document,L=["ko","en","ja","zh-TW"];d.documentElement.className="js";
+
+.bar{position:fixed;z-index:6;top:max(14px,env(safe-area-inset-top));left:auto;right:16px;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(13,10,24,.86);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 2px 14px rgba(0,0,0,.35);justify-content:flex-start}
+.bar.site{left:16px;right:auto}
+.bar button,.bar a{font:inherit;font-size:.9rem;font-weight:400;line-height:1;padding:12px 14px;margin:0;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bar a{font-weight:700}.bar button:hover,.bar a:hover{background:rgba(255,255,255,.16)}
+.bar button[aria-pressed=true],.bar a[aria-current]{background:#fff;color:#17122b;font-weight:700}
+.bar .sh{display:none}
+@media(max-width:800px){.bar{right:8px;top:max(10px,env(safe-area-inset-top));gap:0;padding:3px}.bar.site{left:8px}.bar .lo{display:none}.bar .sh{display:inline}
+.bar button{padding:12px 0;min-width:33px;text-align:center;font-size:.84rem}.bar a{padding:12px 9px;font-size:.84rem}}
+@media(max-width:350px){.bar button{min-width:28px}.bar a{padding:12px 6px;font-size:.78rem}}
+@media print{.bar,.top{display:none!important}}
+.top{position:fixed;z-index:5;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));font:inherit;font-size:.95rem;font-weight:800;line-height:1;padding:15px 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(23,18,43,.88);color:#fff;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s,background .15s}
+.top.show{opacity:1;visibility:visible}.top:hover{background:#3a2160}
+body{padding-top:64px;overflow-wrap:anywhere}td,th{overflow-wrap:break-word}</style><script>(function(){var d=document,L=["ko","en","ja","zh-TW"];d.documentElement.className="js";
 function pick(){var h=location.hash.slice(1);if(L.indexOf(h)>=0)return h;
 var n=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();
 if(n.indexOf("ko")==0)return"ko";if(n.indexOf("ja")==0)return"ja";if(n.indexOf("zh")==0)return"zh-TW";return"en"}
@@ -28,8 +41,11 @@ var on=e.getAttribute("data-l")==l;e.classList.toggle("on",on);if(on&&e.dataset.
 d.querySelectorAll("[data-for]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-for")==l)})}
 d.addEventListener("DOMContentLoaded",function(){show(pick());
 d.querySelectorAll("[data-for]").forEach(function(b){b.onclick=function(){var l=b.getAttribute("data-for");
-history.replaceState(null,"","#"+l);show(l)}})});addEventListener("hashchange",function(){show(pick())})})();</script></head><body><main>
-<nav class="langbar"><span class="home"><a href="./" data-l="ko">← 야촤차 홈</a><a href="./" data-l="en">← YachaCar home</a><a href="./" data-l="ja">← ヤチャチャ ホーム</a><a href="./" data-l="zh-TW">← YachaCar 首頁</a></span><button type="button" data-for="ko" lang="ko" aria-pressed="false">한국어</button><button type="button" data-for="en" lang="en" aria-pressed="false">English</button><button type="button" data-for="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-for="zh-TW" lang="zh-TW" aria-pressed="false">繁體中文</button></nav>
+history.replaceState(null,"","#"+l);show(l)}})});addEventListener("hashchange",function(){show(pick())})})();(function(){var d=document;d.addEventListener("DOMContentLoaded",function(){var b=d.querySelector(".top");
+function f(){b.classList.toggle("show",scrollY>innerHeight*.5)}addEventListener("scroll",f,{passive:true});f();
+b.onclick=function(){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});b.blur()};
+d.querySelectorAll(".site a").forEach(function(a){function s(){a.hash=d.documentElement.lang}a.addEventListener("pointerdown",s);a.addEventListener("click",s)})})})();</script></head><body><nav class="bar site" aria-label="Pages"><a href="index.html">Home</a><a href="maps.html">Tracks</a><a href="cars.html">Vehicles</a></nav><nav class="bar" aria-label="Language"><button type="button" data-for="ko" lang="ko" aria-label="한국어" aria-pressed="false"><span class="lo">한국어</span><span class="sh">한</span></button><button type="button" data-for="en" lang="en" aria-label="English" aria-pressed="true"><span class="lo">English</span><span class="sh">EN</span></button><button type="button" data-for="ja" lang="ja" aria-label="日本語" aria-pressed="false"><span class="lo">日本語</span><span class="sh">日</span></button><button type="button" data-for="zh-TW" lang="zh-TW" aria-label="繁體中文" aria-pressed="false"><span class="lo">繁體中文</span><span class="sh">繁</span></button></nav><main>
+
 <section class="lang" lang="ko" data-l="ko" data-title="야촤차 데이터 삭제 안내"><p class="note">이 페이지는 한국어, English, 日本語, 繁體中文으로 제공됩니다. 언어별 내용이 서로 다르면 한국어 판이 우선합니다.</p>
 <h1>야촤차 데이터 삭제 안내</h1>
 <p>앱: <b>야촤차: RC 미니 레이싱</b> (Google Play) · 개발자: <b>Oishiiverse</b></p>
@@ -74,4 +90,4 @@ history.replaceState(null,"","#"+l);show(l)}})});addEventListener("hashchange",f
 <p>在「一起跑」中交換的玩家名稱、徽章文字、問候語與行駛狀態,只會直接或經由 Epic Games 傳給同一房間的參加者,房間關閉後即消失,營運者不會儲存。房間號碼、賽道等房間資訊在房間開啟期間,也會在房間列表中顯示給其他玩家。但一同參加的比賽可能以重播形式留在各參加者的裝置內。如希望刪除 Epic 為每台裝置產生的匿名識別碼,請與我們聯繫,營運者會向 Epic 提出刪除請求。</p>
 <p>詳細內容請參閱<a href="https://yachacar.github.io/privacy.html">隱私權政策</a>。</p>
 </section>
-<footer>© 2026 Oishiiverse · 야촤차 YachaCar</footer></main></body></html>
+<footer>© 2026 Oishiiverse · 야촤차 YachaCar</footer></main><button type="button" class="top" aria-label="Back to top">▲ Top</button></body></html>

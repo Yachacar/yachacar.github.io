@@ -19,7 +19,20 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem}
 .js section.lang{display:none} .js section.lang.on{display:block}
 .js .home a{display:none} .js .home a.on{display:inline}
 section.lang+section.lang{border-top:1px solid var(--line);margin-top:48px}
-</style><script>(function(){var d=document,L=["ko","en","ja","zh-TW"];d.documentElement.className="js";
+
+.bar{position:fixed;z-index:6;top:max(14px,env(safe-area-inset-top));left:auto;right:16px;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(13,10,24,.86);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 2px 14px rgba(0,0,0,.35);justify-content:flex-start}
+.bar.site{left:16px;right:auto}
+.bar button,.bar a{font:inherit;font-size:.9rem;font-weight:400;line-height:1;padding:12px 14px;margin:0;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bar a{font-weight:700}.bar button:hover,.bar a:hover{background:rgba(255,255,255,.16)}
+.bar button[aria-pressed=true],.bar a[aria-current]{background:#fff;color:#17122b;font-weight:700}
+.bar .sh{display:none}
+@media(max-width:800px){.bar{right:8px;top:max(10px,env(safe-area-inset-top));gap:0;padding:3px}.bar.site{left:8px}.bar .lo{display:none}.bar .sh{display:inline}
+.bar button{padding:12px 0;min-width:33px;text-align:center;font-size:.84rem}.bar a{padding:12px 9px;font-size:.84rem}}
+@media(max-width:350px){.bar button{min-width:28px}.bar a{padding:12px 6px;font-size:.78rem}}
+@media print{.bar,.top{display:none!important}}
+.top{position:fixed;z-index:5;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));font:inherit;font-size:.95rem;font-weight:800;line-height:1;padding:15px 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(23,18,43,.88);color:#fff;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s,background .15s}
+.top.show{opacity:1;visibility:visible}.top:hover{background:#3a2160}
+body{padding-top:64px;overflow-wrap:anywhere}td,th{overflow-wrap:break-word}</style><script>(function(){var d=document,L=["ko","en","ja","zh-TW"];d.documentElement.className="js";
 function pick(){var h=location.hash.slice(1);if(L.indexOf(h)>=0)return h;
 var n=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();
 if(n.indexOf("ko")==0)return"ko";if(n.indexOf("ja")==0)return"ja";if(n.indexOf("zh")==0)return"zh-TW";return"en"}
@@ -28,8 +41,11 @@ var on=e.getAttribute("data-l")==l;e.classList.toggle("on",on);if(on&&e.dataset.
 d.querySelectorAll("[data-for]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-for")==l)})}
 d.addEventListener("DOMContentLoaded",function(){show(pick());
 d.querySelectorAll("[data-for]").forEach(function(b){b.onclick=function(){var l=b.getAttribute("data-for");
-history.replaceState(null,"","#"+l);show(l)}})});addEventListener("hashchange",function(){show(pick())})})();</script></head><body><main>
-<nav class="langbar"><span class="home"><a href="./" data-l="ko">← 야촤차 홈</a><a href="./" data-l="en">← YachaCar home</a><a href="./" data-l="ja">← ヤチャチャ ホーム</a><a href="./" data-l="zh-TW">← YachaCar 首頁</a></span><button type="button" data-for="ko" lang="ko" aria-pressed="false">한국어</button><button type="button" data-for="en" lang="en" aria-pressed="false">English</button><button type="button" data-for="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-for="zh-TW" lang="zh-TW" aria-pressed="false">繁體中文</button></nav>
+history.replaceState(null,"","#"+l);show(l)}})});addEventListener("hashchange",function(){show(pick())})})();(function(){var d=document;d.addEventListener("DOMContentLoaded",function(){var b=d.querySelector(".top");
+function f(){b.classList.toggle("show",scrollY>innerHeight*.5)}addEventListener("scroll",f,{passive:true});f();
+b.onclick=function(){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});b.blur()};
+d.querySelectorAll(".site a").forEach(function(a){function s(){a.hash=d.documentElement.lang}a.addEventListener("pointerdown",s);a.addEventListener("click",s)})})})();</script></head><body><nav class="bar site" aria-label="Pages"><a href="index.html">Home</a><a href="maps.html">Tracks</a><a href="cars.html">Vehicles</a></nav><nav class="bar" aria-label="Language"><button type="button" data-for="ko" lang="ko" aria-label="한국어" aria-pressed="false"><span class="lo">한국어</span><span class="sh">한</span></button><button type="button" data-for="en" lang="en" aria-label="English" aria-pressed="true"><span class="lo">English</span><span class="sh">EN</span></button><button type="button" data-for="ja" lang="ja" aria-label="日本語" aria-pressed="false"><span class="lo">日本語</span><span class="sh">日</span></button><button type="button" data-for="zh-TW" lang="zh-TW" aria-label="繁體中文" aria-pressed="false"><span class="lo">繁體中文</span><span class="sh">繁</span></button></nav><main>
+
 <section class="lang" lang="ko" data-l="ko" data-title="야촤차 개인정보처리방침"><p class="note">이 페이지는 한국어, English, 日本語, 繁體中文으로 제공됩니다. 언어별 내용이 서로 다르면 한국어 판이 우선합니다.</p>
 <h1>야촤차 개인정보처리방침</h1>
 <p>Oishiiverse(이하 "운영자")는 모바일 게임 「야촤차」(이하 "게임")를 이용하는 분의 개인정보를 소중히 다루며, 「개인정보 보호법」 등 관련 법령을 지킵니다.</p>
@@ -142,4 +158,4 @@ history.replaceState(null,"","#"+l);show(l)}})});addEventListener("hashchange",f
 <p>本政策如有變更,會在生效前透過遊戲內公告及本頁面通知。</p>
 <ul><li>生效日期:2026-12-27(前一版生效日期:2026-12-25)</li><li>變更紀錄:2026-12-12 公告,2026-12-13 生效。「一起跑」從同一 Wi-Fi 房間改為線上房間,因此在第 1 至 7 條加入相關內容。前一版生效日期:2026-11-28</li><li>2026-12-16:新增英文、日文、繁體中文翻譯,並在第 5 條具體說明各地區的廣告同意與拒絕選項及使用者權利。蒐集項目與使用目的沒有變更。各語言版本內容如有不同,以韓文版為準。</li><li>2026-12-18 公告:自加入遊戲內公告功能的更新起,第 1 條與第 4 條的公告(GitHub)內容開始適用。其他蒐集項目與使用目的沒有變更。</li><li>2026-12-24 公告:自加入重播功能的更新起,第 1 條與第 3 條的重播內容開始適用。重播只儲存在裝置內,不會傳送給營運者。其他蒐集項目與使用目的沒有變更。</li><li>2026-12-25 公告:自加入排行榜功能的更新起,第 1 至 6 條的排行榜(Google Play 遊戲服務)內容,以及「一起跑」中顯示的名稱(從詞彙表選出的暱稱;透過房間號碼或邀請加入時為 Play 遊戲名稱)、房間號碼、徽章文字與固定問候語的內容開始適用。其他蒐集項目與使用目的沒有變更。</li><li>2026-12-27 公告:自安裝後才下載地圖的更新起,第 1 條與第 4 條的地圖資料下載與新版本確認(Google Play)內容,以及第 1 條的地圖資料下載結果開始適用。第 2 條新增了在「一起跑」中只顯示暱稱的選擇說明。其他蒐集項目與使用目的沒有變更。</li></ul>
 </section>
-<footer>© 2026 Oishiiverse · 야촤차 YachaCar</footer></main></body></html>
+<footer>© 2026 Oishiiverse · 야촤차 YachaCar</footer></main><button type="button" class="top" aria-label="Back to top">▲ Top</button></body></html>
