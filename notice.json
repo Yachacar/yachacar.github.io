@@ -1,6 +1,22 @@
 {
  "notices": [
   {
+   "id": "2026-12-27-privacy",
+   "date": "2026-12-27",
+   "title": {
+    "ko": "개인정보처리방침에 설명을 더했어요",
+    "en": "We added details to our privacy policy",
+    "ja": "プライバシーポリシーに説明を追加しました",
+    "zh_TW": "隱私權政策新增說明"
+   },
+   "body": {
+    "ko": "다음 업데이트부터 적용돼요.\n\n· 맵 받기와 새 버전 확인: Google Play가 맵을 보내 주고 새 버전이 있는지 확인할 때 기기 정보와 앱 버전 등을 처리해요.\n· 플레이 통계: 맵을 잘 받았는지도 익명으로 보내요. 설정에서 끌 수 있어요.\n· 같이타기: \"별칭 쓰기\"를 고르면 다른 참가자에게 별명만 보여요.\n\n자세한 내용은 yachacar.github.io의 개인정보처리방침에 있어요.",
+    "en": "The change applies from the next update.\n\n· Map downloads and version checks: Google Play handles details such as device information and the app version when it delivers maps and checks for a new version.\n· Play statistics: whether maps arrived is also sent anonymously. You can turn this off in Settings.\n· Together: choose \"Nickname\" and other players see only your nickname.\n\nFor details, see the privacy policy at yachacar.github.io.",
+    "ja": "次のアップデートから適用されます。\n\n・マップの受信と新しいバージョンの確認:Google Playがマップを届けたり、新しいバージョンがあるか確認したりするときに、端末情報やアプリのバージョンなどを処理します。\n・プレイ統計:マップを受信できたかどうかも匿名で送信します。設定でオフにできます。\n・みんなで走る:「ニックネーム」を選ぶと、ほかの参加者にはニックネームだけが見えます。\n\n詳しくはyachacar.github.ioのプライバシーポリシーをご覧ください。",
+    "zh_TW": "自下次更新起適用。\n\n・地圖下載與新版本確認:Google Play 傳送地圖並確認是否有新版本時,會處理裝置資訊與 App 版本等資料。\n・遊玩統計:地圖是否下載成功也會匿名傳送,可在設定中關閉。\n・一起跑:選擇「暱稱」後,其他參加者只會看到你的暱稱。\n\n詳情請見 yachacar.github.io 的隱私權政策。"
+   }
+  },
+  {
    "id": "2026-12-25-privacy",
    "date": "2026-12-25",
    "title": {
